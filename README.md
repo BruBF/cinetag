@@ -2,122 +2,107 @@
 
 Catálogo interativo de filmes de Alfred Hitchcock desenvolvido com React.
 
-O projeto teve como base um curso de React da Alura e foi posteriormente expandido com novas funcionalidades desenvolvidas para fins de aprendizado, incluindo integração com a OMDb API, gerenciamento de favoritos com Context API e enriquecimento das informações dos filmes.
+O projeto teve como base um curso de React da Alura e foi expandido para fins de aprendizado, com TypeScript, integração com o TMDB, favoritos, página de trailer e uma API própria que protege o token de acesso.
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias utilizadas
 
 - React
+- TypeScript e JavaScript
+- Vite
 - React Router DOM
 - Context API
 - CSS Modules
-- JavaScript
-- OMDb API
+- API do TMDB
+- Node.js e Express (API própria, em repositório separado)
+- Render (hospedagem da API)
 
 ## 🚀 Funcionalidades
 
 - Listagem de filmes de Alfred Hitchcock
-- Sistema de favoritos utilizando Context API
-- Integração com OMDb API
-- Exibição de:
-  - Nota IMDb
-  - Gêneros
-  - Duração
-- Tradução automática dos gêneros para português
-- Componentização com React
-- Estilização com CSS Modules
+- Favoritos com Context API
+- Página de cada filme com trailer do YouTube
+- Informações em português: título, sinopse, avaliação TMDB, gêneros, duração, diretor, elenco e ano
+- Página para rotas não encontradas
 
-## 🎯 Aprendizados
+## 🔌 Como a integração funciona
 
-Durante o desenvolvimento foram praticados conceitos como:
+```txt
+Front-end (React)  →  cinetag-api (Express, no Render)  →  TMDB
+                        o token fica somente aqui
+```
 
-- Componentização
-- Props
-- Hooks (useState, useEffect e useContext)
-- Context API
-- Consumo de APIs REST
-- Gerenciamento de estado global
-- CSS Modules
-- React Router DOM
-- Organização de projetos React
-- Manipulação de dados externos
+O front não precisa de token nem de arquivo `.env`.
 
-## ✨ Melhorias implementadas
+- API publicada: `https://cinetag-api-fkga.onrender.com`
+- Repositório da API: https://github.com/BruBF/cinetag-api
 
-Além da proposta original do curso, foram adicionadas:
+## ⚙️ Como iniciar
 
-- Integração com a OMDb API
-- Sistema de favoritos utilizando Context API
-- Contexto global para carregamento dos filmes
-- Tradução dos gêneros para português
-- Exibição de nota IMDb
-- Exibição de duração dos filmes
-- Estrutura preparada para utilização de diretor, elenco e ano de lançamento fornecidos pela OMDb API
-- Reorganização da estrutura do projeto
+Pré-requisito: Node.js 20.19+ ou 22.12+.
 
-## 🚧 Próximas melhorias
+```bash
+git clone https://github.com/BruBF/cinetag.git
+cd cinetag
+npm install
+npm run dev
+```
 
-- Página de detalhes do filme
-- Exibição de diretor e elenco
-- Exibição do ano de lançamento
-- Trailer automático
-- Informações sobre onde assistir
-- Deploy da aplicação
+Acesse `http://localhost:3000`.
 
-## 📁 Estrutura do Projeto
+> A API usa o plano gratuito do Render. Após um período sem uso, o primeiro carregamento pode levar cerca de um minuto.
+
+> Algumas redes corporativas bloqueiam `image.tmdb.org`. Nesse caso, as capas não aparecem.
+
+### Usar uma API local (opcional)
+
+Com a `cinetag-api` rodando no computador, crie um `.env` na raiz do front e reinicie o projeto:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Como a API e o front usam a porta 3000 por padrão, inicie a API em outra porta (por exemplo, `PORT=3001`) e ajuste a URL acima.
+
+### Verificar os tipos
+
+```bash
+npx tsc --noEmit
+```
+
+## 📁 Estrutura do projeto
 
 ```txt
 src
 ├── components
 ├── contextos
-│   ├── Favoritos.js
-│   └── Filmes.js
-├── json
+├── interface
+│   ├── Movie.ts
+│   ├── TmdbInterface.ts
+│   └── movieMapper.ts
 ├── pages
-│   ├── Home
-│   └── Favoritos
 ├── services
-│   └── omdb.js
-└── utils
+│   └── tmdbService.ts
+├── stores
+├── index.js
+├── routes.js
+└── vite-env.d.ts
 ```
 
-## ⚙️ Configuração
+## 🎯 Aprendizados
 
-Clone o repositório:
+- Componentização e props
+- Hooks e Context API
+- Tipagem com interfaces no TypeScript
+- Conversão dos dados da API para o formato do app
+- Rotas com React Router DOM
+- Criação e publicação de uma API com Express
+- Proteção de tokens com variáveis de ambiente
 
-```bash
-git clone https://github.com/BruBF/cinetag.git
-```
+## 🚧 Próximas melhorias
 
-Acesse a pasta:
-
-```bash
-cd cinetag
-```
-
-Instale as dependências:
-
-```bash
-npm start
-```
-
-Crie um arquivo `.env` na raiz do projeto:
-
-```env
-REACT_APP_OMDB_API_KEY=SUA_CHAVE
-```
-
-Inicie a aplicação:
-
-```bash
-npm start
-```
-
-A aplicação estará disponível em:
-
-```txt
-http://localhost:3000
-```
-
+- Capa substituta quando a imagem não carregar
+- Informações sobre onde assistir
+- Deploy do front-end
 
 ## 👩‍💻 Autora
 
@@ -127,4 +112,6 @@ GitHub: https://github.com/BruBF
 
 ## 📚 Créditos
 
-Projeto desenvolvido a partir do curso "React: praticando React com JS" da Alura e posteriormente expandido com funcionalidades próprias para estudo, prática de desenvolvimento frontend e consumo de APIs externas.
+Projeto desenvolvido a partir do curso "React: praticando React com JS" da Alura e expandido com funcionalidades próprias.
+
+Dados e imagens fornecidos pelo [TMDB](https://www.themoviedb.org).

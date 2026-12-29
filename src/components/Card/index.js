@@ -2,6 +2,14 @@ import styles from './Card.module.css';
 import { useFavoritosContext } from '../../contextos/FavoritosContext';
 import { Link } from 'react-router-dom';
 
+function usarCapaLocal(event, id) {
+    const img = event.currentTarget;
+
+    if (!img.dataset.local) {
+        img.dataset.local = "sim";
+        img.src = `/imagens/card_movies/${id}.jpg`;
+    }
+}
 
 function Card({id, titulo, capa,  avaliacao, genero, duracao}) {
 
@@ -25,6 +33,7 @@ function Card({id, titulo, capa,  avaliacao, genero, duracao}) {
                     src={capa}
                     alt={titulo}
                     className={styles.capa}
+                    onError={(event) => usarCapaLocal(event, id)}
                 />
 
                 
@@ -36,7 +45,7 @@ function Card({id, titulo, capa,  avaliacao, genero, duracao}) {
                     <div className={styles.informacoes}>
                         <div className={styles.containerInformacoes}>
                             <span className={styles.label}>
-                                Nota:
+                                Avaliação TMDB:
                             </span>
                             <span>{avaliacao}</span>
                         </div>

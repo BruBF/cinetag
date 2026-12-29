@@ -2,17 +2,17 @@ import Banner from "components/Banner";
 import Title from "components/Title";  
 import Card from "components/Card";
 import CardContainer from 'components/CardContainer';
-import { useFavoritosContext } from 'contextos/Favoritos';
+import { useFavoritosContext } from '../../contextos/FavoritosContext';
+import { useFilmesContext } from '../../contextos/MovieContext';
 import styles from './Favoritos.module.css';
-import { useFilmesContext } from 'contextos/Filmes';
 import Container from "components/Container";
 
 
 function Favoritos() {
     const { favorito } = useFavoritosContext();
-    const { filmes } = useFilmesContext();
+    const { movies } = useFilmesContext();
 
-    const filmesFavoritos = filmes.filter(
+    const filmesFavoritos = movies.filter(
     (filme) => favorito.includes(filme.id)
     );
 

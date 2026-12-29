@@ -1,10 +1,9 @@
 import styles from './Card.module.css';
-import { useFavoritosContext } from 'contextos/Favoritos';
-import { traduzirGenero } from '../../utils/traduzirGenero';
+import { useFavoritosContext } from '../../contextos/FavoritosContext';
 import { Link } from 'react-router-dom';
 
 
-function Card({id, titulo, url, capa, imdbID, imdbRating, genre, runtime}) {
+function Card({id, titulo, capa,  avaliacao, genero, duracao}) {
 
     const { favorito, adicionarFavorito } = useFavoritosContext();
 
@@ -19,7 +18,7 @@ function Card({id, titulo, url, capa, imdbID, imdbRating, genre, runtime}) {
         <div className={styles.container}>
 
             <Link
-                to={`/filme/${url}`}
+                to={`/filme/${id}`}
                 className={styles.linkCard}
             >
                 <img
@@ -28,46 +27,38 @@ function Card({id, titulo, url, capa, imdbID, imdbRating, genre, runtime}) {
                     className={styles.capa}
                 />
 
+                
                 <div className={styles.containerDados}>
                     <p className={styles.titulo}>
                         {titulo}
                     </p>
 
-                    {imdbRating && (
-                        <div className={styles.informacoes}>
-
-                            <div className={styles.containerInformacoes}>
-                                <span className={styles.label}>
-                                    Nota IMDb:
-                                </span>
-
-                                <span>{imdbRating}</span>
-                            </div>
-
-                            <div
-                                className={`${styles.containerInformacoes} ${styles.genero}`}
-                            >
-                                <span className={styles.label}>
-                                    Gênero:
-                                </span>
-
-                                <span>
-                                    {traduzirGenero(genre)}
-                                </span>
-                            </div>
-
-                            <div className={styles.containerInformacoes}>
-                                <span className={styles.label}>
-                                    Duração:
-                                </span>
-
-                                <span>{runtime}</span>
-                            </div>
-
+                    <div className={styles.informacoes}>
+                        <div className={styles.containerInformacoes}>
+                            <span className={styles.label}>
+                                Nota:
+                            </span>
+                            <span>{avaliacao}</span>
                         </div>
-                    )}
 
+                        <div
+                            className={`${styles.containerInformacoes} ${styles.genero}`}
+                        >
+                            <span className={styles.label}>
+                                Gênero:
+                            </span>
+                            <span>{genero}</span>
+                        </div>
+
+                        <div className={styles.containerInformacoes}>
+                            <span className={styles.label}>
+                                Duração:
+                            </span>
+                            <span>{duracao}</span>
+                        </div>
+                    </div>
                 </div>
+
             </Link>
 
             <button

@@ -1,9 +1,9 @@
 import Container from "components/Container";
 import Header from "components/Header";
-import FavoritosProvider from "contextos/Favoritos";
+import FavoritosProvider from "contextos/FavoritosContext";
 import { Outlet } from "react-router-dom";
 import Footer from "components/Footer";
-import FilmesProvider from "contextos/Filmes";
+import FilmesProvider from "contextos/MovieContext";
 
 function PaginaBase() {
     return (

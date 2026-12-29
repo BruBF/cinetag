@@ -1,43 +1,10 @@
+import type { TmdbDetails, TmdbCredits, TmdbVideo } from "./TmdbInterface";
 import type { Movie } from "./Movie";
-
-interface TmdbGenre {
-  id: number;
-  name: string;
-}
-
-interface TmdbCrewMember {
-  job: string;
-  name: string;
-}
-
-interface TmdbCastMember {
-  name: string;
-}
-
-interface TmdbDetails {
-  id: number;
-  title: string;
-  overview: string;
-  poster_path: string | null;
-  vote_average: number;
-  runtime: number | null;
-  release_date: string;
-  genres: TmdbGenre[];
-}
-
-interface TmdbCredits {
-  cast: TmdbCastMember[];
-  crew: TmdbCrewMember[];
-}
-
-interface TmdbTrailer {
-  key: string;
-}
 
 export function mapMovie(
   details: TmdbDetails,
   credits: TmdbCredits,
-  trailer: TmdbTrailer | null
+  trailer: TmdbVideo | null
 ): Movie {
   return {
     id: details.id,

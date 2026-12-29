@@ -1,33 +1,13 @@
 
 import type { Movie } from "../interface/Movie";
+import type {
+  HitchcockMovie,
+  TmdbSearchResult,
+  TmdbVideo
+} from "../interface/TmdbInterface";
 import { mapMovie } from "../interface/movieMapper";
 
-const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
-
-const BASE_URL = "https://api.themoviedb.org/3";
-
-const headers: HeadersInit = {
-  Authorization: `Bearer ${TOKEN}`,
-  "Content-Type": "application/json"
-};
-
-interface HitchcockMovie {
-  title: string;
-  year: number;
-}
-
-interface TmdbSearchResult {
-  id: number;
-  title: string;
-  original_title: string;
-  release_date: string;
-}
-
-interface TmdbVideo {
-  key: string;
-  site: string;
-  type: string;
-}
+const BASE_URL = import.meta.env.VITE_API_URL ?? "https://cinetag-api-fkga.onrender.com";
 
 const HITCHCOCK_TITLES: HitchcockMovie[] = [
   { title: "Dial M for Murder", year: 1954 },
@@ -41,7 +21,7 @@ const HITCHCOCK_TITLES: HitchcockMovie[] = [
 ];
 
 async function requestTmdb(url: string) {
-  const response = await fetch(url, { headers });
+  const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error(

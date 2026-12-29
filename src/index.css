@@ -1,8 +1,11 @@
 :root {
   --primary-font: 'Figtree', sans-serif;
   --snow: #FFFFFF;
+  --snow-transparent: #ffffff33;
   --noir: #000000;
   --grey: #E2E2E2;
+  --grey-oxford: #171718;
+
 }
 
 body {
@@ -13,6 +16,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-
-
-
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

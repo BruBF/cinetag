@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -5,8 +6,9 @@ import {
   useState,
   ReactNode
 } from "react";
+
 import { Movie } from "../interface/Movie";
-import { getMovies } from "../services/tmdbService";
+import { loadMovies } from "../stores/movieStore";
 
 interface FilmesContextType {
   movies: Movie[];
@@ -38,8 +40,7 @@ export default function MovieProvider({
     try {
       setCarregando(true);
 
-      const filmesApi =
-        await getMovies();
+      const filmesApi = await loadMovies();
 
       setMovies(filmesApi);
     } catch (error) {
@@ -61,8 +62,7 @@ export default function MovieProvider({
       value={{
         movies,
         carregando,
-        recarregarFilmes:
-          carregarFilmes
+        recarregarFilmes: carregarFilmes
       }}
     >
       {children}
@@ -71,7 +71,5 @@ export default function MovieProvider({
 }
 
 export function useFilmesContext() {
-  return useContext(
-    MovieContext
-  );
+  return useContext(MovieContext);
 }

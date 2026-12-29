@@ -1,20 +1,19 @@
 import Banner from 'components/Banner';
 import styles from './Trailer.module.css';
-import { useFilmesContext } from 'contextos/Filmes';
+import { useFilmesContext } from '../../contextos/MovieContext';
 import { useParams } from 'react-router-dom';
-import { traduzirGenero } from '../../utils/traduzirGenero';
 import Container from 'components/Container';
 import NaoEncontrada from 'pages/NaoEncontrada';
 
 function Trailer() {
-    const { filmes } = useFilmesContext();
-    const parametros = useParams();
+    const { movies, carregando } = useFilmesContext();
+    const { id } = useParams();
 
-    const filme = filmes.find(
-        (filme) => filme.url === parametros.id
+    const filme = movies.find(
+        (filme) => filme.id === Number(id)
     );
 
-    if (filmes.length === 0) {
+    if (carregando) {
         return <p>Carregando...</p>;
     }
 
@@ -34,38 +33,50 @@ function Trailer() {
                         <p>{filme.enredo}</p>
 
                         <p>
-                            <strong>IMDb:</strong> {filme.imdbRating}
+                            <strong>Avaliação TMDB:</strong>{' '}
+                            {filme.avaliacao}
                         </p>
 
                         <p>
-                            <strong>Gênero:</strong>{" "}
-                            {traduzirGenero(filme.genre)}
+                            <strong>Gênero:</strong>{' '}
+                            {filme.genero}
                         </p>
 
                         <p>
-                            <strong>Duração:</strong> {filme.runtime}
+                            <strong>Duração:</strong>{' '}
+                            {filme.duracao}
                         </p>
 
                         <p>
-                            <strong>Diretor:</strong> {filme.director}
+                            <strong>Diretor:</strong>{' '}
+                            {filme.diretor}
                         </p>
 
                         <p>
-                            <strong>Elenco:</strong> {filme.actors}
+                            <strong>Elenco:</strong>{' '}
+                            {filme.elenco}
                         </p>
 
                         <p>
-                            <strong>Ano:</strong> {filme.year}
+                            <strong>Ano:</strong>{' '}
+                            {filme.ano}
                         </p>
                     </div>
+
                     <div className={styles.trailer}>
-                        <iframe
-                            key={filme.id}
-                            src={filme.link}
-                            title={filme.titulo}
-                            width="100%"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        />
+                        {filme.trailer ? (
+                            <iframe
+                                key={filme.id}
+                                
+                                src={filme.trailer}
+                                title={`Trailer de ${filme.titulo}`}
+                                referrerPolicy="origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                            />
+                        ) : (
+                            <p>Trailer não disponível.</p>
+                        )}
                     </div>
                 </section>
             </Container>

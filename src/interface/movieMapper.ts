@@ -1,4 +1,4 @@
-import { Movie } from "./Movie";
+import type { Movie } from "./Movie";
 
 interface TmdbGenre {
   id: number;
@@ -20,7 +20,7 @@ interface TmdbDetails {
   overview: string;
   poster_path: string | null;
   vote_average: number;
-  runtime: number;
+  runtime: number | null;
   release_date: string;
   genres: TmdbGenre[];
 }
@@ -44,33 +44,33 @@ export function mapMovie(
 
     titulo: details.title,
 
-    enredo: details.overview,
+    enredo: details.overview || "Sinopse não disponível.",
 
     capa: details.poster_path
       ? `https://image.tmdb.org/t/p/w500${details.poster_path}`
       : "",
 
-    imdbRating:
-      details.vote_average.toFixed(1),
+    avaliacao: details.vote_average.toFixed(1),
 
     genero: details.genres
-      .map(genre => genre.name)
-      .join(", "),
+      ?.map((genre) => genre.name)
+      .join(", ") || "Não informado",
 
-    duracao: `${details.runtime} min`,
+    duracao: details.runtime
+      ? `${details.runtime} min`
+      : "Não informado",
 
     diretor:
       credits.crew.find(
-        person => person.job === "Director"
-      )?.name || "",
+        (person) => person.job === "Director"
+      )?.name || "Não informado",
 
     elenco: credits.cast
       .slice(0, 3)
-      .map(actor => actor.name)
-      .join(", "),
+      .map((actor) => actor.name)
+      .join(", ") || "Não informado",
 
-    ano:
-      details.release_date?.split("-")[0] || "",
+    ano: details.release_date?.split("-")[0] || "Não informado",
 
     trailer: trailer
       ? `https://www.youtube.com/embed/${trailer.key}`

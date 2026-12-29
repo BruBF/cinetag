@@ -3,7 +3,7 @@ export interface Movie {
   titulo: string;
   enredo: string;
   capa: string;
-  imdbRating: string;
+  avaliacao: string;
   genero: string;
   duracao: string;
   diretor: string;

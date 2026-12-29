@@ -3,11 +3,11 @@ import Title from "components/Title";
 import Container from "components/Container";
 import Card from "components/Card";
 import CardContainer from "components/CardContainer";
-import { useFilmesContext } from "contextos/Filmes";
+import { useFilmesContext } from '../../contextos/MovieContext';
 import styles from "./Home.module.css";
 
 function Home() {
-    const { filmes, carregando } = useFilmesContext();
+    const { movies, carregando } = useFilmesContext();
 
     if (carregando) {
         return <p>Carregando filmes...</p>;
@@ -23,7 +23,7 @@ function Home() {
 
                 <section className={styles.container}>
                     <CardContainer>
-                        {filmes.map((filme) => (
+                        {movies.map((filme) => (
                             <Card
                                 {...filme}
                                 key={filme.id}

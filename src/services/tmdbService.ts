@@ -1,7 +1,8 @@
-import { Movie } from "../interface/Movie";
+
+import type { Movie } from "../interface/Movie";
 import { mapMovie } from "../interface/movieMapper";
 
-const TOKEN = process.env.REACT_APP_TMDB_TOKEN;
+const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 
 const BASE_URL = "https://api.themoviedb.org/3";
 
@@ -10,110 +11,137 @@ const headers: HeadersInit = {
   "Content-Type": "application/json"
 };
 
-const HITCHCOCK_TITLES = [
-  "Dial M for Murder",
-  "Strangers on a Train",
-  "Rear Window",
-  "North by Northwest",
-  "Psycho",
-  "Rope",
-  "The Birds",
-  "Vertigo"
+interface HitchcockMovie {
+  title: string;
+  year: number;
+}
+
+interface TmdbSearchResult {
+  id: number;
+  title: string;
+  original_title: string;
+  release_date: string;
+}
+
+interface TmdbVideo {
+  key: string;
+  site: string;
+  type: string;
+}
+
+const HITCHCOCK_TITLES: HitchcockMovie[] = [
+  { title: "Dial M for Murder", year: 1954 },
+  { title: "Strangers on a Train", year: 1951 },
+  { title: "Rear Window", year: 1954 },
+  { title: "North by Northwest", year: 1959 },
+  { title: "Psycho", year: 1960 },
+  { title: "Rope", year: 1948 },
+  { title: "The Birds", year: 1963 },
+  { title: "Vertigo", year: 1958 }
 ];
 
-async function searchMovie(title: string) {
-  const response = await fetch(
-    `${BASE_URL}/search/movie?query=${encodeURIComponent(
-      title
-    )}&language=pt-BR`,
-    {
-      headers
+async function requestTmdb(url: string) {
+  const response = await fetch(url, { headers });
+
+  if (!response.ok) {
+    throw new Error(
+      `Erro na API TMDB: ${response.status} - ${response.statusText}`
+    );
+  }
+
+  return response.json();
+}
+
+async function searchMovie(
+  movie: HitchcockMovie
+): Promise<TmdbSearchResult | null> {
+  const params = new URLSearchParams({
+    query: movie.title,
+    language: "pt-BR",
+    primary_release_year: String(movie.year)
+  });
+
+  const data = await requestTmdb(
+    `${BASE_URL}/search/movie?${params}`
+  );
+
+  const result = data.results?.find(
+    (item: TmdbSearchResult) => {
+      const titleMatches =
+        item.original_title?.toLowerCase() ===
+          movie.title.toLowerCase() ||
+        item.title?.toLowerCase() ===
+          movie.title.toLowerCase();
+
+      const yearMatches =
+        item.release_date?.startsWith(String(movie.year));
+
+      return titleMatches && yearMatches;
     }
   );
 
-  const data = await response.json();
+  if (!result) {
+    console.warn(`Filme não encontrado: ${movie.title}`);
+    return null;
+  }
 
-  return data.results?.[0] || null;
+  return result;
 }
 
 async function getDetails(id: number) {
-  const response = await fetch(
-    `${BASE_URL}/movie/${id}?language=pt-BR`,
-    {
-      headers
-    }
+  return requestTmdb(
+    `${BASE_URL}/movie/${id}?language=pt-BR`
   );
-
-  return response.json();
 }
 
 async function getCredits(id: number) {
-  const response = await fetch(
-    `${BASE_URL}/movie/${id}/credits?language=pt-BR`,
-    {
-      headers
-    }
-  );
-
-  return response.json();
-}
-
-async function getTrailer(id: number) {
-  const response = await fetch(
-    `${BASE_URL}/movie/${id}/videos?language=pt-BR`,
-    {
-      headers
-    }
-  );
-
-  const data = await response.json();
-
-  return (
-    data.results.find(
-      (video: any) =>
-        video.site === "YouTube" &&
-        video.type === "Trailer"
-    ) || null
+  return requestTmdb(
+    `${BASE_URL}/movie/${id}/credits?language=pt-BR`
   );
 }
 
-export async function getMovie(
-  id: number
-): Promise<Movie> {
-  const [
-    details,
-    credits,
-    trailer
-  ] = await Promise.all([
+async function getTrailer(id: number): Promise<TmdbVideo | null> {
+  const params = new URLSearchParams({
+    language: "pt-BR",
+    include_video_language: "pt-BR,en,null"
+  });
+
+  const data = await requestTmdb(
+    `${BASE_URL}/movie/${id}/videos?${params}`
+  );
+
+  const trailer = data.results?.find(
+    (video: TmdbVideo) =>
+      video.site === "YouTube" &&
+      video.type === "Trailer" &&
+      video.key
+  );
+
+  return trailer || null;
+}
+
+export async function getMovie(id: number): Promise<Movie> {
+  const [details, credits, trailer] = await Promise.all([
     getDetails(id),
     getCredits(id),
     getTrailer(id)
   ]);
 
-  return mapMovie(
-    details,
-    credits,
-    trailer
-  );
+  return mapMovie(details, credits, trailer);
 }
 
 export async function getMovies(): Promise<Movie[]> {
-  const movieSearches =
-    await Promise.all(
-      HITCHCOCK_TITLES.map(
-        searchMovie
-      )
-    );
+  const movieSearches = await Promise.all(
+    HITCHCOCK_TITLES.map(searchMovie)
+  );
 
-  const validMovies =
-    movieSearches.filter(Boolean);
+  const validMovies = movieSearches.filter(
+    (movie): movie is TmdbSearchResult => movie !== null
+  );
 
-  const movies =
-    await Promise.all(
-      validMovies.map(movie =>
-        getMovie(movie.id)
-      )
-    );
+  const movies = await Promise.all(
+    validMovies.map(movie => getMovie(movie.id))
+  );
 
   return movies;
 }

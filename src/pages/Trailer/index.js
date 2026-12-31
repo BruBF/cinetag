@@ -1,21 +1,16 @@
-import Banner from 'components/Banner';
-import styles from './Trailer.module.css';
-import { useFilmesContext } from '../../contextos/MovieContext';
 import { useParams } from 'react-router-dom';
-import Container from 'components/Container';
+import Banner from 'components/Banner';
 import NaoEncontrada from 'pages/NaoEncontrada';
+import { useFilmesContext } from '../../contextos/MovieContext';
+import styles from './Trailer.module.css';
 
 function Trailer() {
-    const { movies, carregando } = useFilmesContext();
+    const { movies } = useFilmesContext();
     const { id } = useParams();
 
     const filme = movies.find(
         (filme) => filme.id === Number(id)
     );
-
-    if (carregando) {
-        return <p>Carregando...</p>;
-    }
 
     if (!filme) {
         return <NaoEncontrada />;
@@ -23,63 +18,54 @@ function Trailer() {
 
     return (
         <>
-            <Banner imagem="player" />
+            <Banner
+                imagem="player"
+                titulo={filme.titulo}
+            />
 
-            <Container>
-                <section className={styles.container}>
-                    <div className={styles.detalhes}>
-                        <h2>{filme.titulo}</h2>
+            <section className={styles.details}>
+                <div className={styles.video}>
+                    {filme.trailer ? (
+                        <iframe
+                            key={filme.id}
+                            src={filme.trailer}
+                            title={`Trailer de ${filme.titulo}`}
+                            referrerPolicy="origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        />
+                    ) : (
+                        <span>Trailer não disponível.</span>
+                    )}
+                </div>
 
-                        <p>{filme.enredo}</p>
+                <div className={styles.information}>
+                    <ul className={styles.tags}>
+                        <li className={styles.rating}>
+                            ★ {filme.avaliacao} TMDB
+                        </li>
+                        {filme.ano && <li>{filme.ano}</li>}
+                        <li>{filme.duracao}</li>
+                        <li>{filme.genero}</li>
+                    </ul>
 
-                        <p>
-                            <strong>Avaliação TMDB:</strong>{' '}
-                            {filme.avaliacao}
-                        </p>
+                    <p className={styles.synopsis}>
+                        {filme.enredo}
+                    </p>
 
-                        <p>
-                            <strong>Gênero:</strong>{' '}
-                            {filme.genero}
-                        </p>
+                    <dl className={styles.credits}>
+                        <dt>Diretor</dt>
+                        <dd>{filme.diretor || 'Não informado'}</dd>
 
-                        <p>
-                            <strong>Duração:</strong>{' '}
-                            {filme.duracao}
-                        </p>
-
-                        <p>
-                            <strong>Diretor:</strong>{' '}
-                            {filme.diretor}
-                        </p>
-
-                        <p>
-                            <strong>Elenco:</strong>{' '}
-                            {filme.elenco}
-                        </p>
-
-                        <p>
-                            <strong>Ano:</strong>{' '}
-                            {filme.ano}
-                        </p>
-                    </div>
-
-                    <div className={styles.trailer}>
-                        {filme.trailer ? (
-                            <iframe
-                                key={filme.id}
-                                
-                                src={filme.trailer}
-                                title={`Trailer de ${filme.titulo}`}
-                                referrerPolicy="origin"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            />
-                        ) : (
-                            <p>Trailer não disponível.</p>
+                        {filme.elenco && (
+                            <>
+                                <dt>Elenco</dt>
+                                <dd>{filme.elenco}</dd>
+                            </>
                         )}
-                    </div>
-                </section>
-            </Container>
+                    </dl>
+                </div>
+            </section>
         </>
     );
 }

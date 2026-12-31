@@ -1,10 +1,16 @@
 import styles from './Banner.module.css';
 
-function Banner({ imagem }) {
+export default function Banner({ imagem, titulo }) {
     return (
-        <div className={styles.capa}
-        style={{ backgroundImage: `url(/imagens/banner-${imagem}.png)` }}></div>
-    )
+        <div
+            className={styles.capa}
+            style={{ backgroundImage: `url(/imagens/banner-${imagem}.png)` }}
+        >
+            <h1>{titulo}</h1>
+        </div>
+    );
 }
 
-export default Banner;
+
+
+

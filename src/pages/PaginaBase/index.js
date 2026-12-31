@@ -1,24 +1,29 @@
 import Container from "components/Container";
 import Header from "components/Header";
 import FavoritosProvider from "contextos/FavoritosContext";
+import FilmesProvider from "contextos/MovieContext";
+import { ThemeProvider } from "contextos/ThemeContext";
 import { Outlet } from "react-router-dom";
 import Footer from "components/Footer";
-import FilmesProvider from "contextos/MovieContext";
 
 function PaginaBase() {
     return (
-        <main className="pagina-base">
-            <Header />
+        <ThemeProvider>
+            <main className="pagina-base">
+                <Header />
+
                 <FilmesProvider>
                     <FavoritosProvider>
-                        <Container >
+                        <Container>
                             <Outlet />
                         </Container>
                     </FavoritosProvider>
                 </FilmesProvider>
-            <Footer />
-        </main>
-    )
+
+                <Footer />
+            </main>
+        </ThemeProvider>
+    );
 }
 
 export default PaginaBase;

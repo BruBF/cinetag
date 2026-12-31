@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom';
 import styles from './Card.module.css';
 import { useFavoritosContext } from '../../contextos/FavoritosContext';
-import { Link } from 'react-router-dom';
 
 function usarCapaLocal(event, id) {
     const img = event.currentTarget;
@@ -11,84 +11,62 @@ function usarCapaLocal(event, id) {
     }
 }
 
-function Card({id, titulo, capa,  avaliacao, genero, duracao}) {
-
+export default function Card({ id, titulo, capa, avaliacao, genero, duracao }) {
     const { favorito, adicionarFavorito } = useFavoritosContext();
 
     const estaFavoritado = favorito.includes(id);
 
-    const classeCoracao = estaFavoritado
-         ? styles.favoritado 
-         : styles.default;
-
-
     return (
-        <div className={styles.container}>
-
+        <article className={styles.card}>
             <Link
                 to={`/filme/${id}`}
-                className={styles.linkCard}
+                className={styles.cover}
+                aria-label={`Ver ${titulo}`}
             >
-                <img
-                    src={capa}
-                    alt={titulo}
-                    className={styles.capa}
-                    onError={(event) => usarCapaLocal(event, id)}
-                />
-
-                
-                <div className={styles.containerDados}>
-                    <p className={styles.titulo}>
-                        {titulo}
-                    </p>
-
-                    <div className={styles.informacoes}>
-                        <div className={styles.containerInformacoes}>
-                            <span className={styles.label}>
-                                Avaliação TMDB:
-                            </span>
-                            <span>{avaliacao}</span>
-                        </div>
-
-                        <div
-                            className={`${styles.containerInformacoes} ${styles.genero}`}
-                        >
-                            <span className={styles.label}>
-                                Gênero:
-                            </span>
-                            <span>{genero}</span>
-                        </div>
-
-                        <div className={styles.containerInformacoes}>
-                            <span className={styles.label}>
-                                Duração:
-                            </span>
-                            <span>{duracao}</span>
-                        </div>
-                    </div>
-                </div>
-
+                {capa ? (
+                    <img
+                        src={capa}
+                        alt={titulo}
+                        onError={(event) => usarCapaLocal(event, id)}
+                    />
+                ) : (
+                    <span>{titulo}</span>
+                )}
             </Link>
+
+            <div className={styles.info}>
+                <h2>{titulo}</h2>
+
+                <p>
+                    <strong>★ {avaliacao}</strong> TMDB · {duracao}
+                </p>
+
+                <p>{genero}</p>
+            </div>
 
             <button
                 type="button"
-                className={styles.botaoFavorito}
+                className={styles.favorite}
                 onClick={() => adicionarFavorito(id)}
+                aria-pressed={estaFavoritado}
+                aria-label={
+                    estaFavoritado
+                        ? `Remover ${titulo} dos favoritos`
+                        : `Adicionar ${titulo} aos favoritos`
+                }
             >
                 <svg
-                    alt="Favoritar filme"
-                    className={`${styles.favorite} ${classeCoracao}`}
-                    width="21"
-                    height="20"
-                    viewBox="0 0 21 20"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill={estaFavoritado ? 'currentColor' : 'none'}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
                 >
-                    <path d="M9.98438 18.3281L8.53125 17.0156C6.875 15.5156 5.67188 14.4062 4.92188 13.6875C4.17188 12.9688 3.32812 12.0781 2.39062 11.0156C1.48438 9.95312 0.859375 9 0.515625 8.15625C0.171875 7.28125 0 6.39062 0 5.48438C0 3.95312 0.515625 2.65625 1.54688 1.59375C2.60938 0.53125 3.92188 0 5.48438 0C7.29688 0 8.79688 0.703125 9.98438 2.10938C11.1719 0.703125 12.6719 0 14.4844 0C16.0469 0 17.3438 0.53125 18.375 1.59375C19.4375 2.65625 19.9688 3.95312 19.9688 5.48438C19.9688 6.70312 19.5625 7.96875 18.75 9.28125C17.9375 10.5938 17.0469 11.7344 16.0781 12.7031C15.1406 13.6719 13.5938 15.125 11.4375 17.0625L9.98438 18.3281Z" />
+                    <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />
                 </svg>
             </button>
-
-        </div>
+        </article>
     );
-
 }
-
-export default Card;

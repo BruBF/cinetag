@@ -1,23 +1,115 @@
 :root {
   --primary-font: 'Figtree', sans-serif;
+
+  /* suas cores */
   --snow: #FFFFFF;
   --snow-transparent: #ffffff33;
   --noir: #000000;
   --grey: #E2E2E2;
   --grey-oxford: #171718;
 
+  /* cinzas novos */
+  --grey-light: #EEEEF2;
+  --grey-slate: #5C5F6B;
+  --grey-silver: #A7ABB8;
+  --grey-graphite: #26262A;
+  --grey-charcoal: #343438;
+
+  /* azul: banner da Home */
+  --blue-navy: #123A6B;
+  --blue-royal: #1D4F91;
+  --blue-sky: #8FBCF5;
+  --blue-ice: #E8F0FA;
+  --blue-midnight: #172A45;
+
+  /* roxo: banner dos Favoritos */
+  --purple-plum: #5C0D57;
+  --purple-violet: #7A1A73;
+  --purple-orchid: #E59FDF;
+  --purple-lavender: #F8E9F6;
+  --purple-eggplant: #3A1537;
+
+  /* verde: banner do filme */
+  --green-emerald: #0D5A4B;
+  --green-teal: #0B6B59;
+  --green-mint: #72D4BE;
+  --green-foam: #E3F4F0;
+  --green-pine: #10322B;
+
+  /* uso das cores: tema claro, Home */
+  --background: var(--snow);
+  --header-background: var(--grey-light);
+  --surface: var(--grey-light);
+  --border: var(--grey);
+  --text: var(--grey-oxford);
+  --text-muted: var(--grey-slate);
+  --primary: var(--blue-navy);
+  --primary-rgb: 18, 58, 107;
+  --accent: var(--blue-royal);
+  --accent-soft: var(--blue-ice);
+  color-scheme: light;
 }
+
+:root[data-page='favorites'] {
+  --primary: var(--purple-plum);
+  --primary-rgb: 92, 13, 87;
+  --accent: var(--purple-violet);
+  --accent-soft: var(--purple-lavender);
+}
+:root[data-page='movie'] {
+  --primary: var(--green-emerald);
+  --primary-rgb: 13, 90, 75;
+  --accent: var(--green-teal);
+  --accent-soft: var(--green-foam);
+}
+
+:root[data-theme='dark'] {
+  --background: var(--grey-oxford);
+  --header-background: var(--grey-graphite);
+  --surface: var(--grey-graphite);
+  --border: var(--grey-charcoal);
+  --text: var(--snow);
+  --text-muted: var(--grey-silver);
+  --accent: var(--blue-sky);
+  --accent-soft: var(--blue-midnight);
+  color-scheme: dark;
+}
+:root[data-theme='dark'][data-page='favorites'] { 
+  --accent: var(--purple-orchid); 
+  --accent-soft: var(--purple-eggplant); 
+}
+:root[data-theme='dark'][data-page='movie'] { 
+  --accent: var(--green-mint); 
+  --accent-soft: var(--green-pine); 
+}
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: var(--primary-font);
-  background-color: var(--snow);
+  background-color: var(--background);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* a altura de 100vh fica em .page (PaginaBase), para o rodapé não descer demais */
 main {
-  min-height: 100vh;
+  flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+a { 
+  color: inherit; 
+  text-decoration: none; 
+}
+button { 
+  font: inherit; 
+  cursor: pointer; 
+}
+  :focus-visible { 
+  outline: 3px solid var(--accent); 
+  outline-offset: 2px; 
 }

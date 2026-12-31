@@ -1,99 +1,170 @@
+
 .header {
-    position: relative;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    margin: 12px auto;
+    padding: 10px 20px;
+    background-color: var(--header-background);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem;
-    background-color: var(--noir);
-}
 
-.menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    cursor: pointer;
+    position: relative;
+    z-index: 10;
 
-    width: 100%;
-
-    background-color: var(--grey-oxford);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding: 0;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateY(-10px);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
 
     transition:
-        opacity .3s ease,
-        transform .3s ease,
-        visibility .3s ease;
-
-    z-index: 1000;
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
 }
 
-.menu a {
-    width: 100%;
-    text-align: center;
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
 
-    padding: 1rem 0;
-
-    border-bottom: 1px solid var(--snow-transparent);
-
-    color: var(--snow);
-    transition: none;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
     text-decoration: none;
 }
 
-.menu a:last-child {
-    border-bottom: none;
+.logoCine {
+    color: var(--text);
 }
 
-.menu a:hover {
-    opacity: .8;
+.logoTag {
+    color: var(--primary);
 }
+
+/* Ações do Header */
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Navegação mobile */
+.menu {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: 180px;
+    padding: 12px;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
 .aberto {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    background-color: var(--grey-oxford);
+    display: flex;
 }
 
-.botaoMenu {
-    background: none;
-    border: none;
+/* Botão de tema */
+.toggleTema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 34px;
     padding: 0;
+
+    border: none;
+    border-radius: 20px;
+    background: transparent;
     cursor: pointer;
+}
+
+.toggleTrilho {
+    display: flex;
+    align-items: center;
+
+    width: 58px;
+    height: 32px;
+    padding: 3px;
+
+    border-radius: 20px;
+    background-color: var(--primary);
+
+    transition: background-color 0.3s ease;
+}
+
+.toggleIndicador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+    background-color: var(--background);
+    color: var(--primary);
+
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+}
+
+.toggleTema[aria-checked="true"] .toggleIndicador {
+    transform: translateX(26px);
+}
+
+.iconeToggle {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.toggleTema:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+
+/* Botão hambúrguer */
+.botaoMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text);
 }
 
 .animatedIcon {
-    width: 30px;
-    height: 20px;
-
+    width: 26px;
+    height: 22px;
     position: relative;
-
-    cursor: pointer;
 }
 
 .animatedIcon span {
     display: block;
-
     position: absolute;
-
-    height: 3px;
     width: 100%;
-
-    background: var(--snow);
-
-    border-radius: 9px;
-
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 2px;
     left: 0;
-
-    transition: .25s ease-in-out;
+    transition: 0.25s ease-in-out;
 }
 
 .animatedIcon span:nth-child(1) {
@@ -102,61 +173,56 @@
 
 .animatedIcon span:nth-child(2),
 .animatedIcon span:nth-child(3) {
-    top: 10px;
+    top: 9px;
 }
 
 .animatedIcon span:nth-child(4) {
-    top: 20px;
+    top: 18px;
 }
 
-.open span:nth-child(1) {
-    top: 11px;
+.animatedIcon.open span:nth-child(1),
+.animatedIcon.open span:nth-child(4) {
     width: 0;
     left: 50%;
+    top: 9px;
 }
 
-.open span:nth-child(2) {
+.animatedIcon.open span:nth-child(2) {
     transform: rotate(45deg);
 }
 
-.open span:nth-child(3) {
+.animatedIcon.open span:nth-child(3) {
     transform: rotate(-45deg);
 }
 
-.open span:nth-child(4) {
-    top: 11px;
-    width: 0;
-    left: 50%;
-}
-
+/* Desktop */
 @media (min-width: 768px) {
+    .header {
+        padding: 10px 24px;
+    }
 
-    .botaoMenu {
-        display: none;
+    .acoes {
+        gap: 24px;
     }
 
     .menu {
+        display: flex;
         position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
+
         width: auto;
+        padding: 0;
 
         flex-direction: row;
         align-items: center;
-        gap: 1rem;
+        gap: 24px;
 
-        padding: 0;
-
+        background: transparent;
+        border: none;
+        border-radius: 0;
         box-shadow: none;
-        background-color: var(--noir);
     }
 
-    .menu a {
-        width: 100px;
-        text-align: center;
-        padding: 0;
-
-        border-bottom: none;
+    .botaoMenu {
+        display: none;
     }
 }

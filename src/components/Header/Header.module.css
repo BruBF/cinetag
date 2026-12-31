@@ -2,7 +2,7 @@
 .header {
     width: calc(100% - 24px);
     min-height: 64px;
-    margin: 12px auto;
+    margin: 20px auto;
     padding: 10px 20px;
     background-color: var(--header-background);
 
@@ -23,7 +23,6 @@
         border-color 0.3s ease;
 }
 
-/* Logo */
 .logo {
     display: flex;
     flex-direction: row;
@@ -41,17 +40,15 @@
 }
 
 .logoTag {
-    color: var(--primary);
+    color: var(--accent);
 }
 
-/* Ações do Header */
 .acoes {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Navegação mobile */
 .menu {
     display: none;
 
@@ -76,7 +73,6 @@
     display: flex;
 }
 
-/* Botão de tema */
 .toggleTema {
     display: flex;
     align-items: center;
@@ -136,9 +132,6 @@
     outline-offset: 3px;
 }
 
-
-
-/* Botão hambúrguer */
 .botaoMenu {
     display: flex;
     align-items: center;
